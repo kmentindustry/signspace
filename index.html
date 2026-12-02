@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SignSpace — Zodiac Circles, Personal Spaces & Discretion-First Social</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #05070b;
+      --bg-surface: #0b0e14;
+      --bg-card: #131822;
+      --bg-elevated: #1a2130;
+      --bg-input: #0e131c;
+      --border-subtle: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(148, 163, 184, 0.28);
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #8b9bb4;
+      --accent-primary: #22d3ee;
+      --accent-primary-hover: #06b6d4;
+      --accent-primary-soft: rgba(34, 211, 238, 0.15);
+      --accent-primary-border: rgba(34, 211, 238, 0.36);
+      --accent-on-primary: #06131a;
+      --accent-secondary: #f59e0b;
+      --accent-secondary-soft: rgba(245, 158, 11, 0.16);
+      --accent-secondary-border: rgba(245, 158, 11, 0.38);
+      --discreet-accent: #f43f5e;
+      --discreet-soft: rgba(244, 63, 94, 0.16);
+      --discreet-border: rgba(244, 63, 94, 0.36);
+    }
+
+    body[data-site-theme="daylight"] {
+      --bg-page: #ebe6de;
+      --bg-surface: #faf8f5;
+      --bg-card: #ffffff;
+      --bg-elevated: #f3efe9;
+      --bg-input: #f7f4ef;
+      --border-subtle: rgba(28, 25, 23, 0.1);
+      --border-strong: rgba(28, 25, 23, 0.18);
+      --text-primary: #1c1917;
+      --text-secondary: #44403c;
+      --text-muted: #78716c;
+      --accent-primary: #e15b3e;
+      --accent-primary-hover: #c94a2f;
+      --accent-primary-soft: rgba(225, 91, 62, 0.13);
+      --accent-primary-border: rgba(225, 91, 62, 0.34);
+      --accent-on-primary: #ffffff;
+      --accent-secondary: #d97706;
+      --accent-secondary-soft: rgba(217, 119, 6, 0.13);
+      --accent-secondary-border: rgba(217, 119, 6, 0.34);
+      --discreet-accent: #be185d;
+      --discreet-soft: rgba(190, 24, 93, 0.12);
+      --discreet-border: rgba(190, 24, 93, 0.32);
+    }
+
+    body[data-site-theme="velvet"] {
+      --bg-page: #040907;
+      --bg-surface: #0a1210;
+      --bg-card: #101d19;
+      --bg-elevated: #162722;
+      --bg-input: #0c1714;
+      --border-subtle: rgba(167, 243, 208, 0.13);
+      --border-strong: rgba(167, 243, 208, 0.24);
+      --text-primary: #f0fdf4;
+      --text-secondary: #cbd5e1;
+      --text-muted: #86a399;
+      --accent-primary: #eab308;
+      --accent-primary-hover: #ca8a04;
+      --accent-primary-soft: rgba(234, 179, 8, 0.16);
+      --accent-primary-border: rgba(234, 179, 8, 0.38);
+      --accent-on-primary: #141104;
+      --accent-secondary: #10b981;
+      --accent-secondary-soft: rgba(16, 185, 129, 0.16);
+      --accent-secondary-border: rgba(16, 185, 129, 0.38);
+      --discreet-accent: #fb7185;
+      --discreet-soft: rgba(251, 113, 133, 0.16);
+      --discreet-border: rgba(251, 113, 133, 0.36);
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .site-card {
+      background-color: var(--bg-card);
+      border-color: var(--border-subtle);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .site-elevated {
+      background-color: var(--bg-elevated);
+      border-color: var(--border-subtle);
+    }
+
+    .site-input {
+      background-color: var(--bg-input);
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .site-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .site-input:focus {
+      outline: none;
+      border-color: var(--accent-primary);
+    }
+
+    .site-text-primary { color: var(--text-primary); }
+    .site-text-secondary { color: var(--text-secondary); }
+    .site-text-muted { color: var(--text-muted); }
+
+    .site-btn-primary {
+      background-color: var(--accent-primary);
+      color: var(--accent-on-primary);
+    }
+
+    .site-btn-primary:hover {
+      background-color: var(--accent-primary-hover);
+    }
+
+    .site-btn-ghost {
+      background-color: var(--bg-elevated);
+      border-color: var(--border-subtle);
+      color: var(--text-secondary);
+    }
+
+    .site-btn-ghost:hover {
+      border-color: var(--accent-primary-border);
+      color: var(--text-primary);
+    }
+
+    .site-pill-primary {
+      background-color: var(--accent-primary-soft);
+      color: var(--accent-primary);
+      border-color: var(--accent-primary-border);
+    }
+
+    .site-pill-secondary {
+      background-color: var(--accent-secondary-soft);
+      color: var(--accent-secondary);
+      border-color: var(--accent-secondary-border);
+    }
+
+    .site-pill-discreet {
+      background-color: var(--discreet-soft);
+      color: var(--discreet-accent);
+      border-color: var(--discreet-border);
+    }
+
+    .soft-scroll::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    .soft-scroll::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.28);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body data-site-theme="obsidian" class="min-h-screen antialiased overflow-x-hidden">
+  <!-- Top Navigation Bar -->
+  <header style="background-color: var(--bg-surface); border-color: var(--border-subtle);" class="sticky top-0 z-40 border-b backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
+      <a href="#top" class="flex items-center gap-2.5 shrink-0">
+        <div class="site-btn-primary w-9 h-9 rounded-2xl flex items-center justify-center font-extrabold text-base shadow">
+          ✦
+        </div>
+        <div>
+          <span class="site-text-primary text-base sm:text-lg font-extrabold tracking-tight block leading-none">SignSpace</span>
+          <span class="site-text-muted text-[10px] font-medium">Zodiac Circles & Discretion</span>
+        </div>
+      </a>
+
+      <!-- Desktop Anchor Links -->
+      <nav class="hidden md:flex items-center gap-6 text-xs font-semibold site-text-secondary" aria-label="Primary sections">
+        <a href="#features" class="hover:opacity-80 transition">Features</a>
+        <a href="#discretion" class="hover:opacity-80 transition">Discretion & Meetups</a>
+        <a href="#interactive-demo" class="hover:opacity-80 transition">Live Preview</a>
+        <a href="#faq" class="hover:opacity-80 transition">FAQ</a>
+      </nav>
+
+      <!-- Palette Switcher + Early Access CTA -->
+      <div class="flex items-center gap-2 shrink-0">
+        <div class="site-card hidden sm:flex items-center p-1 rounded-xl border gap-1" role="group" aria-label="Website Palette">
+          <button id="theme-pill-obsidian" type="button" onclick="setSiteTheme('obsidian')" class="site-btn-primary px-2 py-1 rounded-lg text-[10px] font-bold transition">Obsidian</button>
+          <button id="theme-pill-daylight" type="button" onclick="setSiteTheme('daylight')" class="site-text-muted px-2 py-1 rounded-lg text-[10px] font-semibold transition">Daylight</button>
+          <button id="theme-pill-velvet" type="button" onclick="setSiteTheme('velvet')" class="site-text-muted px-2 py-1 rounded-lg text-[10px] font-semibold transition">Velvet</button>
+        </div>
+
+        <a href="#waitlist" class="site-btn-primary px-3.5 py-2 rounded-xl text-xs font-bold transition shadow">
+          Get Early Access
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-14 lg:pt-14 lg:pb-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-7 space-y-6">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="site-pill-primary px-3 py-1 rounded-full border text-xs font-semibold">
+            First Name + Zodiac • Or Zodiac-Only
+          </span>
+          <span class="site-pill-secondary px-3 py-1 rounded-full border text-xs font-semibold">
+            Zero Endless Scroll
+          </span>
+          <span class="site-pill-discreet px-3 py-1 rounded-full border text-xs font-semibold">
+            Opt-In Discreet Meetups
+          </span>
+        </div>
+
+        <h1 class="site-text-primary text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.1]">
+          Social circles with real discretion—not just another endless feed.
+        </h1>
+
+        <p class="site-text-secondary text-sm sm:text-base leading-relaxed max-w-2xl">
+          <strong class="site-text-primary">SignSpace</strong> lets people connect through their <strong class="site-text-primary">First Name + Zodiac</strong>—or drop down to <strong class="site-text-primary">Zodiac-Only</strong> when they want zero name pressure. Build unlimited friend spaces, customize your personal space, translate chats and posts automatically, and switch on Discreet Dating &amp; Meetups only when you want it.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <a href="#interactive-demo" class="site-btn-primary px-5 py-3 rounded-2xl text-xs sm:text-sm font-bold transition shadow-lg">
+            Try Live App Preview ↓
+          </a>
+          <a href="#discretion" class="site-btn-ghost px-5 py-3 rounded-2xl border text-xs sm:text-sm font-semibold transition">
+            Why Discretion Without Labels?
+          </a>
+        </div>
+
+        <!-- Quick Stat Strip -->
+        <div class="grid grid-cols-3 gap-3 pt-2 max-w-xl">
+          <div class="site-card p-3 rounded-2xl border">
+            <div style="color: var(--accent-primary);" class="text-base sm:text-lg font-extrabold">4 Modes</div>
+            <div class="site-text-muted text-[11px]">Zodiac-Only to Stealth</div>
+          </div>
+          <div class="site-card p-3 rounded-2xl border">
+            <div style="color: var(--accent-secondary);" class="text-base sm:text-lg font-extrabold">Unlimited</div>
+            <div class="site-text-muted text-[11px]">Custom Friend Spaces</div>
+          </div>
+          <div class="site-card p-3 rounded-2xl border">
+            <div style="color: var(--discreet-accent);" class="text-base sm:text-lg font-extrabold">Instant</div>
+            <div class="site-text-muted text-[11px]">Auto-Translation</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Mini Phone Simulator -->
+      <div id="interactive-demo" class="lg:col-span-5 flex justify-center">
+        <div style="background-color: var(--bg-surface); border-color: var(--border-strong);" class="w-full max-w-sm border rounded-3xl p-4 shadow-2xl space-y-3.5">
+          <div class="flex items-center justify-between gap-2 pb-2 border-b" style="border-color: var(--border-subtle);">
+            <div>
+              <div class="flex items-center gap-1.5">
+                <span class="site-text-primary text-sm font-extrabold">SignSpace</span>
+                <span id="sim-mode-pill" class="site-pill-primary text-[10px] font-bold px-2 py-0.5 rounded-full border">First + Zodiac</span>
+              </div>
+              <p class="site-text-muted text-[11px] mt-0.5">
+                You appear as: <strong id="sim-identity-text" style="color: var(--accent-secondary);">Sam Pisces</strong>
+              </p>
+            </div>
+            <select id="sim-lang-select" onchange="updateSimulator()" aria-label="Demo translation language" class="site-input rounded-xl border px-2 py-1 text-[11px] font-semibold">
+              <option value="en">EN</option>
+              <option value="es">ES</option>
+              <option value="nl">NL</option>
+              <option value="fr">FR</option>
+            </select>
+          </div>
+
+          <!-- Privacy Mode Selector inside Demo -->
+          <div class="grid grid-cols-3 gap-1 site-card p-1 rounded-2xl border">
+            <button id="sim-priv-0" type="button" onclick="setSimPrivacy(0)" class="site-text-muted py-1.5 px-1 rounded-xl text-[10px] font-semibold transition">Zodiac-Only</button>
+            <button id="sim-priv-1" type="button" onclick="setSimPrivacy(1)" class="site-pill-secondary py-1.5 px-1 rounded-xl text-[10px] font-bold border transition">First+Zodiac</button>
+            <button id="sim-priv-2" type="button" onclick="setSimPrivacy(2)" class="site-text-muted py-1.5 px-1 rounded-xl text-[10px] font-semibold transition">Stealth</button>
+          </div>
+
+          <!-- Demo Screen Switcher -->
+          <div class="grid grid-cols-3 gap-1.5">
+            <button id="sim-tab-space" type="button" onclick="setSimTab('space')" class="site-btn-primary py-1.5 px-2 rounded-xl text-[11px] font-bold transition">Finite Space</button>
+            <button id="sim-tab-discreet" type="button" onclick="setSimTab('discreet')" class="site-btn-ghost py-1.5 px-2 rounded-xl border text-[11px] font-semibold transition">Discreet Mode</button>
+            <button id="sim-tab-chat" type="button" onclick="setSimTab('chat')" class="site-btn-ghost py-1.5 px-2 rounded-xl border text-[11px] font-semibold transition">Auto-Chat</button>
+          </div>
+
+          <!-- Dynamic Demo Stage -->
+          <div id="sim-stage" class="site-card p-3.5 rounded-2xl border min-h-[220px] flex flex-col justify-between space-y-3">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Pillars Section -->
+    <section id="features" class="max-w-6xl mx-auto px-4 sm:px-6 py-12 space-y-6">
+      <div class="max-w-2xl space-y-2">
+        <span class="site-pill-primary px-3 py-1 rounded-full border text-xs font-semibold">Core Architecture</span>
+        <h2 class="site-text-primary text-2xl sm:text-3xl font-extrabold tracking-tight">
+          Built for calm, intentional connection—not infinite scrolling.
+        </h2>
+        <p class="site-text-secondary text-xs sm:text-sm leading-relaxed">
+          Every part of SignSpace is modular: flip through a finite stack and reach a clear "caught up" stop state, create unlimited spaces for different friend groups, personalize your own studio, and switch off any feature whenever you want quiet.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <article class="site-card p-5 rounded-3xl border space-y-2.5">
+          <div style="color: var(--accent-primary);" class="text-lg font-extrabold">01 • Finite Spaces &amp; Stop States</div>
+          <h3 class="site-text-primary text-base font-bold">Flip Through, Finish, Move On</h3>
+          <p class="site-text-secondary text-xs leading-relaxed">
+            Each circle has a finite stack of cards with a clear completion view so you stay present with your crew instead of losing hours to an endless feed.
+          </p>
+        </article>
+
+        <article class="site-card p-5 rounded-3xl border space-y-2.5">
+          <div style="color: var(--accent-secondary);" class="text-lg font-extrabold">02 • Unlimited Friend Groups</div>
+          <h3 class="site-text-primary text-base font-bold">Separate Spaces for Every Circle</h3>
+          <p class="site-text-secondary text-xs leading-relaxed">
+            Spin up unlimited custom spaces for close friends, weekend trips, creative builders, or late-night crews—complete with custom vibes, rename, and archive controls.
+          </p>
+        </article>
+
+        <article class="site-card p-5 rounded-3xl border space-y-2.5">
+          <div style="color: var(--discreet-accent);" class="text-lg font-extrabold">03 • Zodiac-First Identity</div>
+          <h3 class="site-text-primary text-base font-bold">First Name + Zodiac or No Name</h3>
+          <p class="site-text-secondary text-xs leading-relaxed">
+            Use your First Name + Zodiac sign by default, switch to Zodiac-Only when you want zero name exposure, unlock your circle when ready, or go Stealth off-grid.
+          </p>
+        </article>
+
+        <article class="site-card p-5 rounded-3xl border space-y-2.5">
+          <div style="color: var(--accent-primary);" class="text-lg font-extrabold">04 • Personal Space Studio</div>
+          <h3 class="site-text-primary text-base font-bold">Make Your Corner Feel Yours</h3>
+          <p class="site-text-secondary text-xs leading-relaxed">
+            Customize backdrops, vibe tags, reorder or hide modular profile blocks, and play built-in ambient synth soundscapes with live visualizer bars.
+          </p>
+        </article>
+
+        <article class="site-card p-5 rounded-3xl border space-y-2.5">
+          <div style="color: var(--accent-secondary);" class="text-lg font-extrabold">05 • Instant Auto-Translation</div>
+          <h3 class="site-text-primary text-base font-bold">Read &amp; Chat Across Languages</h3>
+          <p class="site-text-secondary text-xs leading-relaxed">
+            Cards and 1-on-1 messages automatically adapt to your preferred language (English, Spanish, Dutch, French) with one-tap original/translated toggles.
+          </p>
+        </article>
+
+        <article class="site-card p-5 rounded-3xl border space-y-2.5">
+          <div style="color: var(--discreet-accent);" class="text-lg font-extrabold">06 • Modular On/Off Controls</div>
+          <h3 class="site-text-primary text-base font-bold">Turn Off Anything Anytime</h3>
+          <p class="site-text-secondary text-xs leading-relaxed">
+            Pause private chats, hide discovery, turn off Discreet Dating mode, or mute space audio in a single tap whenever you want a break.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Discretion & Opt-In Meetups Philosophy -->
+    <section id="discretion" class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
+      <div class="site-card p-6 sm:p-8 rounded-3xl border grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-6 space-y-3">
+          <span class="site-pill-discreet px-3 py-1 rounded-full border text-xs font-semibold">
+            Discretion Without Stereotypes
+          </span>
+          <h2 class="site-text-primary text-2xl sm:text-3xl font-extrabold tracking-tight">
+            Why use Zodiac signs—and why it shouldn't be only for hookups.
+          </h2>
+          <p class="site-text-secondary text-xs sm:text-sm leading-relaxed">
+            Discretion matters deeply when gay men and other people want low-pressure or discreet meetups—some prefer using a zodiac sign with no name at all, while others want privacy from work, family, or everyday public profiles.
+          </p>
+          <p class="site-text-secondary text-xs sm:text-sm leading-relaxed">
+            Making discretion part of the <strong class="site-text-primary">whole platform</strong>—while keeping <strong class="site-text-primary">Discreet Dating &amp; Meetups</strong> as a separate opt-in mode—means nobody gets boxed into a single label just for opening the app.
+          </p>
+        </div>
+
+        <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div class="site-elevated p-4 rounded-2xl border space-y-1.5">
+            <div style="color: var(--accent-primary);" class="text-xs font-bold">Everyday + After-Hours</div>
+            <p class="site-text-muted text-xs leading-relaxed">
+              Use the same calm home for friend groups and creative circles by day, and opt into Discreet Meetups only when you choose.
+            </p>
+          </div>
+
+          <div class="site-elevated p-4 rounded-2xl border space-y-1.5">
+            <div style="color: var(--discreet-accent);" class="text-xs font-bold">Zodiac-Only Masking</div>
+            <p class="site-text-muted text-xs leading-relaxed">
+              Hide your name completely behind your zodiac sign and approximate distance until you decide to share more.
+            </p>
+          </div>
+
+          <div class="site-elevated p-4 rounded-2xl border space-y-1.5">
+            <div style="color: var(--accent-secondary);" class="text-xs font-bold">Clear Intent, Zero Pressure</div>
+            <p class="site-text-muted text-xs leading-relaxed">
+              Filter by <em class="site-text-secondary">Right Now / Casual</em>, <em class="site-text-secondary">Dating</em>, or <em class="site-text-secondary">Just Chatting</em> so expectations are clear upfront.
+            </p>
+          </div>
+
+          <div class="site-elevated p-4 rounded-2xl border space-y-1.5">
+            <div style="color: var(--accent-primary);" class="text-xs font-bold">Consent &amp; Disappearing Timers</div>
+            <p class="site-text-muted text-xs leading-relaxed">
+              Set disappearing message timers in 1-on-1 chats and only share your real name when you explicitly choose to.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="max-w-6xl mx-auto px-4 sm:px-6 py-12 space-y-5">
+      <h2 class="site-text-primary text-2xl font-extrabold tracking-tight">Quick Answers</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="site-card p-5 rounded-2xl border space-y-1.5">
+          <h3 class="site-text-primary text-sm font-bold">Is Discreet Dating &amp; Meetups forced on everyone?</h3>
+          <p class="site-text-secondary text-xs leading-relaxed">
+            No. It is an opt-in mode inside Match. Default discovery focuses on friends, vibes, and creative collabs.
+          </p>
+        </div>
+
+        <div class="site-card p-5 rounded-2xl border space-y-1.5">
+          <h3 class="site-text-primary text-sm font-bold">Can I use zero real name at all?</h3>
+          <p class="site-text-secondary text-xs leading-relaxed">
+            Yes. Zodiac-Only mode shows your zodiac sign (and optional distance in Discreet mode) without displaying a personal name.
+          </p>
+        </div>
+
+        <div class="site-card p-5 rounded-2xl border space-y-1.5">
+          <h3 class="site-text-primary text-sm font-bold">Why finite card stacks instead of an infinite feed?</h3>
+          <p class="site-text-secondary text-xs leading-relaxed">
+            Finite decks give each space a natural beginning and end so you catch up with your circle and leave feeling refreshed.
+          </p>
+        </div>
+
+        <div class="site-card p-5 rounded-2xl border space-y-1.5">
+          <h3 class="site-text-primary text-sm font-bold">Can I host this on GitHub?</h3>
+          <p class="site-text-secondary text-xs leading-relaxed">
+            Yes. Both the app and this website are self-contained single-file HTML builds that can be published on GitHub Pages right away.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Waitlist / Early Access Section -->
+    <section id="waitlist" class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-16">
+      <div class="site-card p-6 sm:p-8 rounded-3xl border max-w-2xl mx-auto space-y-4 text-center">
+        <span class="site-pill-primary px-3 py-1 rounded-full border text-xs font-semibold">Early Access</span>
+        <h2 class="site-text-primary text-2xl font-extrabold tracking-tight">Reserve Your SignSpace Handle</h2>
+        <p class="site-text-secondary text-xs sm:text-sm">
+          Get notified when live accounts, real-time chats, and mobile builds open.
+        </p>
+
+        <form id="waitlist-form" onsubmit="handleWaitlistSubmit(event)" class="flex flex-col sm:flex-row gap-2.5 pt-1">
+          <input
+            id="waitlist-email"
+            type="email"
+            required
+            placeholder="you@example.com"
+            class="site-input flex-1 rounded-2xl border px-4 py-3 text-xs sm:text-sm"
+          />
+          <select id="waitlist-sign" aria-label="Your zodiac sign" class="site-input rounded-2xl border px-3.5 py-3 text-xs sm:text-sm font-semibold">
+            <option value="Pisces">♓ Pisces</option>
+            <option value="Scorpio">♏ Scorpio</option>
+            <option value="Leo">♌ Leo</option>
+            <option value="Aquarius">♒ Aquarius</option>
+            <option value="Aries">♈ Aries</option>
+            <option value="Taurus">♉ Taurus</option>
+            <option value="Gemini">♊ Gemini</option>
+            <option value="Cancer">♋ Cancer</option>
+            <option value="Virgo">♍ Virgo</option>
+            <option value="Libra">♎ Libra</option>
+            <option value="Sagittarius">♐ Sagittarius</option>
+            <option value="Capricorn">♑ Capricorn</option>
+          </select>
+          <button type="submit" class="site-btn-primary px-5 py-3 rounded-2xl text-xs sm:text-sm font-bold transition shadow shrink-0">
+            Join List
+          </button>
+        </form>
+
+        <div id="waitlist-feedback" class="hidden site-pill-primary p-3 rounded-2xl border text-xs font-semibold"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer style="background-color: var(--bg-surface); border-color: var(--border-subtle);" class="border-t py-6 px-4 sm:px-6">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs site-text-muted">
+      <div><strong class="site-text-primary">SignSpace</strong> — Zodiac Circles, Personal Spaces &amp; Discretion-First Social</div>
+      <div class="flex items-center gap-4">
+        <a href="#features" class="hover:opacity-80 transition">Features</a>
+        <a href="#discretion" class="hover:opacity-80 transition">Discretion</a>
+        <a href="#interactive-demo" class="hover:opacity-80 transition">Preview</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const siteState = {
+      theme: 'obsidian',
+      privacyIdx: 1,
+      simTab: 'space',
+      lang: 'en'
+    };
+
+    const DEMO_PRIVACY = [
+      { label: 'Zodiac-Only', shownAs: 'Pisces (No Name)' },
+      { label: 'First + Zodiac', shownAs: 'Sam Pisces' },
+      { label: 'Stealth', shownAs: 'Hidden • Off-Grid' }
+    ];
+
+    const DEMO_TRANSLATIONS = {
+      spaceCard: {
+        en: 'Amsterdam Late Crew: Rooftop drinks at 9 PM—first name + zodiac or zodiac-only, zero pressure.',
+        es: 'Amsterdam Late Crew: Copas en la azotea a las 9 PM—nombre y zodiaco o solo zodiaco, cero presión.',
+        nl: 'Amsterdam Late Crew: Drankjes op het dakterras om 21:00—voornaam + sterrenbeeld of alleen sterrenbeeld, geen druk.',
+        fr: 'Amsterdam Late Crew : Verres sur le toit à 21h—prénom + signe ou signe seul, zéro pression.'
+      },
+      chatReply: {
+        en: 'Hey Pisces—up for a discreet drink nearby tonight?',
+        es: 'Hola Piscis—¿te apetece una copa discreta por aquí esta noche?',
+        nl: 'Hoi Vissen—zin in een discreet drankje in de buurt vanavond?',
+        fr: 'Salut Poissons—partant pour un verre discret dans le coin ce soir ?'
+      }
+    };
+
+    function escapeHtml(value) {
+      return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function setSiteTheme(themeName) {
+      const allowed = ['obsidian', 'daylight', 'velvet'];
+      if (!allowed.includes(themeName)) return;
+      siteState.theme = themeName;
+      document.body.setAttribute('data-site-theme', themeName);
+
+      allowed.forEach((t) => {
+        const btn = document.getElementById(`theme-pill-${t}`);
+        if (!btn) return;
+        if (t === themeName) {
+          btn.className = 'site-btn-primary px-2 py-1 rounded-lg text-[10px] font-bold transition';
+        } else {
+          btn.className = 'site-text-muted px-2 py-1 rounded-lg text-[10px] font-semibold transition';
+        }
+      });
+    }
+
+    function setSimPrivacy(idx) {
+      if (idx < 0 || idx >= DEMO_PRIVACY.length) return;
+      siteState.privacyIdx = idx;
+
+      for (let i = 0; i < DEMO_PRIVACY.length; i++) {
+        const btn = document.getElementById(`sim-priv-${i}`);
+        if (!btn) continue;
+        if (i === idx) {
+          btn.className = 'site-pill-secondary py-1.5 px-1 rounded-xl text-[10px] font-bold border transition';
+        } else {
+          btn.className = 'site-text-muted py-1.5 px-1 rounded-xl text-[10px] font-semibold transition';
+        }
+      }
+
+      const mode = DEMO_PRIVACY[idx];
+      const pill = document.getElementById('sim-mode-pill');
+      const idText = document.getElementById('sim-identity-text');
+      if (pill) pill.textContent = mode.label;
+      if (idText) idText.textContent = mode.shownAs;
+
+      renderSimulatorStage();
+    }
+
+    function setSimTab(tab) {
+      const valid = ['space', 'discreet', 'chat'];
+      if (!valid.includes(tab)) return;
+      siteState.simTab = tab;
+
+      valid.forEach((t) => {
+        const btn = document.getElementById(`sim-tab-${t}`);
+        if (!btn) return;
+        if (t === tab) {
+          btn.className = 'site-btn-primary py-1.5 px-2 rounded-xl text-[11px] font-bold transition';
+        } else {
+          btn.className = 'site-btn-ghost py-1.5 px-2 rounded-xl border text-[11px] font-semibold transition';
+        }
+      });
+
+      renderSimulatorStage();
+    }
+
+    function updateSimulator() {
+      const sel = document.getElementById('sim-lang-select');
+      if (sel && DEMO_TRANSLATIONS.spaceCard[sel.value]) {
+        siteState.lang = sel.value;
+      }
+      renderSimulatorStage();
+    }
+
+    function renderSimulatorStage() {
+      const stage = document.getElementById('sim-stage');
+      if (!stage) return;
+
+      const lang = siteState.lang;
+      const mode = DEMO_PRIVACY[siteState.privacyIdx];
+
+      if (siteState.simTab === 'space') {
+        const cardText = DEMO_TRANSLATIONS.spaceCard[lang] || DEMO_TRANSLATIONS.spaceCard.en;
+        stage.innerHTML = `
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between text-[10px]">
+              <span style="color: var(--accent-primary);" class="font-bold">Card 1 of 3 • Finite Stack</span>
+              <span class="site-pill-primary px-2 py-0.5 rounded-full border font-semibold">Auto ${lang.toUpperCase()}</span>
+            </div>
+            <div class="site-elevated p-3 rounded-xl border space-y-1.5">
+              <div class="site-text-primary text-xs font-bold">Leo Crew</div>
+              <p class="site-text-secondary text-xs leading-relaxed">${escapeHtml(cardText)}</p>
+            </div>
+          </div>
+          <div class="flex items-center justify-between text-[11px] site-text-muted pt-1">
+            <span>Posting as: <strong style="color: var(--accent-secondary);">${escapeHtml(mode.shownAs)}</strong></span>
+            <span>Stop state at 3/3</span>
+          </div>
+        `;
+        return;
+      }
+
+      if (siteState.simTab === 'discreet') {
+        const alias = siteState.privacyIdx === 0 ? 'Scorpio • 0.8 km' : 'Devon Scorpio • 0.8 km';
+        stage.innerHTML = `
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="site-pill-discreet text-[10px] font-bold px-2 py-0.5 rounded-full border">Opt-In Discreet Mode</span>
+              <span class="site-pill-secondary text-[10px] font-semibold px-2 py-0.5 rounded-full border">Right Now / Casual</span>
+            </div>
+            <div class="site-elevated p-3 rounded-xl border space-y-1">
+              <div class="site-text-primary text-xs font-bold">${escapeHtml(alias)}</div>
+              <p class="site-text-secondary text-xs leading-relaxed">
+                Low-key meetup or quiet drink nearby. Name stays masked unless shared in chat.
+              </p>
+            </div>
+          </div>
+          <div class="text-[11px] site-text-muted">
+            Switch off Discreet Mode anytime to return to public-safe friends &amp; collabs.
+          </div>
+        `;
+        return;
+      }
+
+      const incoming = DEMO_TRANSLATIONS.chatReply[lang] || DEMO_TRANSLATIONS.chatReply.en;
+      stage.innerHTML = `
+        <div class="space-y-2">
+          <div class="flex items-center justify-between text-[10px]">
+            <span class="site-text-muted font-semibold">1-on-1 Private Chat • ⏱ 1h Timer</span>
+            <span class="site-pill-primary px-2 py-0.5 rounded-full border font-semibold">Translated (${lang.toUpperCase()})</span>
+          </div>
+          <div class="site-elevated p-2.5 rounded-xl border text-xs site-text-primary">
+            ${escapeHtml(incoming)}
+          </div>
+          <div class="site-btn-primary p-2.5 rounded-xl text-xs font-medium ml-auto max-w-[85%]">
+            Hey! Low-key spot sounds great.
+          </div>
+        </div>
+        <div class="text-[11px] site-text-muted">
+          Your real name remains private unless you tap Share Name.
+        </div>
+      `;
+    }
+
+    function handleWaitlistSubmit(event) {
+      event.preventDefault();
+      const emailInput = document.getElementById('waitlist-email');
+      const signSelect = document.getElementById('waitlist-sign');
+      const feedback = document.getElementById('waitlist-feedback');
+      if (!emailInput || !signSelect || !feedback) return;
+
+      const email = emailInput.value.trim();
+      const sign = signSelect.value;
+      if (!email) return;
+
+      feedback.classList.remove('hidden');
+      feedback.textContent = `Reserved early access for ${email} (${sign} circle).`;
+      emailInput.value = '';
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      setSiteTheme('obsidian');
+      setSimPrivacy(1);
+      setSimTab('space');
+    });
+  </script>
+</body>
+</html>
